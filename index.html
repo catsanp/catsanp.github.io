@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catequesis para jóvenes y adultos · Parroquia de San Pablo</title>
+  <meta name="description" content="Información actualizada, fechas, horarios y acceso al salón parroquial de las catequesis para jóvenes y adultos en la Parroquia de San Pablo." />
+  <meta name="theme-color" content="#5B1B24" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stucco: #F3EDE2;
+      --stucco-card: #FAF7F1;
+      --stucco-deep: #E8DEC9;
+      --burgundy: #5B1B24;
+      --burgundy-dark: #421118;
+      --bronze: #7A5428;
+      --gold: #C6974F;
+      --gold-soft: rgba(198, 151, 79, 0.35);
+      --ink: #2B1F1D;
+      --ink-soft: #5C4B46;
+      --alert-bg: #7A1C1C;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow: 0 12px 32px rgba(43, 25, 22, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background-color: var(--stucco);
+      /* Textura sutil de estuco cálido alineada con la pancarta */
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(198, 151, 79, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(91, 27, 36, 0.08), transparent 48%),
+        linear-gradient(180deg, #F6F1E7 0%, #EFE6D6 100%);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-bar {
+      height: 6px;
+      background: linear-gradient(90deg, var(--burgundy-dark), var(--burgundy) 55%, var(--gold));
+    }
+
+    .container {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 20px 16px 44px;
+    }
+
+    /* Banner dinámico de aviso de última hora */
+    .urgent-banner {
+      display: none;
+      background: var(--alert-bg);
+      color: #FFFDF8;
+      border-left: 5px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(91, 27, 36, 0.22);
+    }
+    .urgent-banner.visible {
+      display: block;
+    }
+    .urgent-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #F4D59B;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .urgent-text {
+      font-size: 0.96rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    /* Cabecera principal */
+    .hero {
+      background: var(--stucco-card);
+      border: 1px solid var(--gold-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px 20px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .icon-wrap {
+      margin: 0 auto 16px;
+      width: 146px;
+      padding: 6px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(198, 151, 79, 0.28), rgba(91, 27, 36, 0.10));
+      box-shadow: 0 6px 18px rgba(43, 25, 22, 0.12);
+    }
+    .icon-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .parish {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(1.55rem, 6vw, 2.05rem);
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1.18;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 16px;
+    }
+
+    .divider {
+      width: 64px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 14px;
+    }
+
+    .quote {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.24rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.38;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .quote-ref {
+      display: block;
+      font-style: normal;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--bronze);
+      margin-top: 4px;
+    }
+
+    .description {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(122, 84, 40, 0.16);
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      max-width: 470px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .description.hidden {
+      display: none;
+    }
+
+    /* Tarjeta principal de estado (columna burdeos de la pancarta) */
+    .status-card {
+      margin-top: 16px;
+      background: linear-gradient(155deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+      color: #FFFDF8;
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(66, 17, 24, 0.24);
+      border: 1px solid rgba(198, 151, 79, 0.45);
+      position: relative;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(198, 151, 79, 0.22);
+      border: 1px solid rgba(244, 213, 155, 0.45);
+      color: #F6DCAC;
+      margin-bottom: 10px;
+    }
+
+    .status-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: rgba(255, 250, 240, 0.88);
+      margin-bottom: 4px;
+    }
+
+    .status-date {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(1.32rem, 5.2vw, 1.68rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .status-note {
+      font-size: 0.92rem;
+      color: #F3E5D0;
+      max-width: 430px;
+      margin: 6px auto 0;
+      line-height: 1.45;
+    }
+
+    /* Fichas de información práctica */
+    .card {
+      margin-top: 16px;
+      background: var(--stucco-card);
+      border: 1px solid var(--gold-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(122, 84, 40, 0.18);
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .info-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(91, 27, 36, 0.08);
+      color: var(--burgundy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .info-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    .info-value {
+      font-size: 0.96rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Bloque de acceso y Google Maps */
+    .access-card.hidden {
+      display: none;
+    }
+
+    .access-text {
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .access-text.hidden {
+      display: none;
+    }
+
+    .maps-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 13px 18px;
+      background: var(--burgundy);
+      color: #FFFDF8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(198, 151, 79, 0.45);
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+    .maps-btn:hover,
+    .maps-btn:focus-visible {
+      background: var(--burgundy-dark);
+      transform: translateY(-1px);
+    }
+    .maps-btn.hidden {
+      display: none;
+    }
+
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+    .sync-status {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      opacity: 0.75;
+    }
+
+    @media (min-width: 520px) {
+      .container {
+        padding: 32px 20px 56px;
+      }
+      .hero {
+        padding: 32px 28px 28px;
+      }
+      .card {
+        padding: 24px 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- Aviso de última hora (se muestra solo si tiene texto en Google Sheets) -->
+    <section id="urgentBanner" class="urgent-banner" role="alert" aria-live="polite">
+      <div class="urgent-label">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Aviso de última hora
+      </div>
+      <p id="urgentText" class="urgent-text"></p>
+    </section>
+
+    <!-- Cabecera visual alineada con la pancarta -->
+    <header class="hero">
+      <div id="iconWrap" class="icon-wrap">
+        <img src="virgen.png" alt="Icono de la Virgen del Camino" onerror="document.getElementById('iconWrap').style.display='none'" />
+      </div>
+      <div class="parish">Parroquia de San Pablo</div>
+      <h1>Catequesis</h1>
+      <div class="subtitle">para jóvenes y adultos</div>
+      <div class="divider" aria-hidden="true"></div>
+      <blockquote class="quote">
+        «Venid a mí todos los que estáis cansados y agobiados, y yo os aliviaré»
+        <span class="quote-ref">Mt 11, 28</span>
+      </blockquote>
+      <p id="descriptionText" class="description">
+        Un espacio para detenerse y escuchar una Buena Noticia que ilumina la vida. Abiertas a jóvenes y adultos a partir de 14 años, con entrada libre y sin necesidad de inscripción previa.
+      </p>
+    </header>
+
+    <!-- Estado actual dinámico (INICIO / EN_CURSO / FINALIZADO) -->
+    <section class="status-card" aria-label="Estado actual de las catequesis">
+      <div id="statusBadge" class="status-badge">Próxima convocatoria</div>
+      <div id="statusTitle" class="status-title">Comenzamos</div>
+      <div id="statusDate" class="status-date">Próximamente (enero 2027)</div>
+      <p id="statusNote" class="status-note">Entrada libre, sin necesidad de inscripción previa.</p>
+    </section>
+
+    <!-- Ficha de información práctica -->
+    <section class="card" aria-label="Información práctica">
+      <h2 class="card-title">Información práctica</h2>
+      <ul class="info-list">
+        <li class="info-item" id="rowHorario">
+          <span class="info-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <div>
+            <span class="info-label">Días y horario</span>
+            <span id="valHorario" class="info-value">Lunes y jueves · 20:30 h (pendiente de confirmar)</span>
+          </div>
+        </li>
+
+        <li class="info-item" id="rowDuracion">
+          <span class="info-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>
+          </span>
+          <div>
+            <span class="info-label">Duración aproximada</span>
+            <span id="valDuracion" class="info-value">1 hora</span>
+          </div>
+        </li>
+
+        <li class="info-item" id="rowPublico">
+          <span class="info-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <div>
+            <span class="info-label">Dirigido a</span>
+            <span id="valPublico" class="info-value">Jóvenes y adultos (a partir de 14 años)</span>
+          </div>
+        </li>
+
+        <li class="info-item" id="rowGuarderia">
+          <span class="info-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </span>
+          <div>
+            <span class="info-label">Guardería</span>
+            <span id="valGuarderia" class="info-value">No dispone de servicio de guardería</span>
+          </div>
+        </li>
+
+        <li class="info-item" id="rowDireccion">
+          <span class="info-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <span class="info-label">Lugar</span>
+            <span id="valDireccion" class="info-value">Av. de la Soleá · Salón parroquial</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Acceso exacto al salón parroquial (se oculta si orientaciones y maps_url están vacíos) -->
+    <section id="accessCard" class="card access-card hidden" aria-label="Cómo entrar al salón parroquial">
+      <h2 class="card-title">Cómo entrar al salón parroquial</h2>
+      <p id="accessText" class="access-text hidden"></p>
+      <a id="mapsBtn" class="maps-btn hidden" href="#" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        Abrir puerta de acceso en Google Maps
+      </a>
+    </section>
+
+    <footer>
+      <div>Parroquia de San Pablo · Catequesis para jóvenes y adultos</div>
+      <div id="syncStatus" class="sync-status">Cargando información actualizada…</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // ID de vuestra Hoja de Cálculo de Google ("Panel Web QR – Catequesis San Pablo")
+      const SHEET_ID = "1zi-sI70267fr6r483f8m2MDU2dFnbw72KhL57y72PSw";
+
+      // Valores de respaldo por si Google Sheets no responde puntualmente
+      const DEFAULTS = {
+        estado: "INICIO",
+        fecha_clave: "Próximamente (enero 2027)",
+        aviso_urgente: "",
+        descripcion: "Un espacio para detenerse y escuchar una Buena Noticia que ilumina la vida. Abiertas a jóvenes y adultos a partir de 14 años, con entrada libre y sin necesidad de inscripción previa.",
+        horario: "Lunes y jueves · 20:30 h (pendiente de confirmar)",
+        duracion: "1 hora",
+        publico: "Jóvenes y adultos (a partir de 14 años)",
+        guarderia: "No dispone de servicio de guardería",
+        direccion: "Av. de la Soleá · Salón parroquial",
+        orientaciones_acceso: "",
+        maps_url: ""
+      };
+
+      function normalizeState(raw) {
+        return (raw || "")
+          .toString()
+          .trim()
+          .toUpperCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/\s+/g, "_");
+      }
+
+      function isSafeHttpUrl(str) {
+        try {
+          const u = new URL(str);
+          return u.protocol === "https:" || u.protocol === "http:";
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function setField(rowId, valId, value) {
+        const row = document.getElementById(rowId);
+        const el = document.getElementById(valId);
+        if (value && value.trim()) {
+          el.textContent = value.trim();
+          row.style.display = "grid";
+        } else {
+          row.style.display = "none";
+        }
+      }
+
+      function render(data) {
+        const d = Object.assign({}, DEFAULTS, data);
+
+        // 1. Aviso urgente
+        const banner = document.getElementById("urgentBanner");
+        const urgentText = document.getElementById("urgentText");
+        if (d.aviso_urgente && d.aviso_urgente.trim()) {
+          urgentText.textContent = d.aviso_urgente.trim();
+          banner.classList.add("visible");
+        } else {
+          banner.classList.remove("visible");
+        }
+
+        // 2. Descripción breve
+        const descEl = document.getElementById("descriptionText");
+        if (d.descripcion && d.descripcion.trim()) {
+          descEl.textContent = d.descripcion.trim();
+          descEl.classList.remove("hidden");
+        } else {
+          descEl.classList.add("hidden");
+        }
+
+        // 3. Bloque de estado (INICIO / EN_CURSO / FINALIZADO)
+        const state = normalizeState(d.estado);
+        const badge = document.getElementById("statusBadge");
+        const title = document.getElementById("statusTitle");
+        const dateEl = document.getElementById("statusDate");
+        const noteEl = document.getElementById("statusNote");
+        const fecha = (d.fecha_clave || "").trim();
+
+        if (state === "EN_CURSO" || state === "PROXIMA") {
+          badge.textContent = "Catequesis en curso";
+          title.textContent = "Próxima catequesis";
+          dateEl.textContent = fecha || "Consulta el horario habitual";
+          noteEl.textContent = "Las catequesis ya han comenzado, pero puedes incorporarte en cualquier momento.";
+        } else if (state === "FINALIZADO" || state === "FINALIZADA") {
+          badge.textContent = "Tanda concluida";
+          title.textContent = "Catequesis finalizadas";
+          dateEl.textContent = fecha || "Hasta la próxima convocatoria";
+          noteEl.textContent = "Próximamente anunciaremos en esta misma página las fechas de la siguiente tanda.";
+        } else {
+          badge.textContent = "Próxima convocatoria";
+          title.textContent = "Comenzamos";
+          dateEl.textContent = fecha || "Próximamente";
+          noteEl.textContent = "Entrada libre, sin necesidad de inscripción previa.";
+        }
+
+        // 4. Ficha práctica
+        setField("rowHorario", "valHorario", d.horario);
+        setField("rowDuracion", "valDuracion", d.duracion);
+        setField("rowPublico", "valPublico", d.publico);
+        setField("rowGuarderia", "valGuarderia", d.guarderia);
+        setField("rowDireccion", "valDireccion", d.direccion);
+
+        // 5. Orientaciones y botón de Google Maps
+        const accessCard = document.getElementById("accessCard");
+        const accessText = document.getElementById("accessText");
+        const mapsBtn = document.getElementById("mapsBtn");
+
+        const hasOrient = Boolean(d.orientaciones_acceso && d.orientaciones_acceso.trim());
+        const cleanUrl = (d.maps_url || "").trim();
+        const hasMaps = isSafeHttpUrl(cleanUrl);
+
+        if (hasOrient) {
+          accessText.textContent = d.orientaciones_acceso.trim();
+          accessText.classList.remove("hidden");
+        } else {
+          accessText.classList.add("hidden");
+        }
+
+        if (hasMaps) {
+          mapsBtn.href = cleanUrl;
+          mapsBtn.classList.remove("hidden");
+        } else {
+          mapsBtn.classList.add("hidden");
+        }
+
+        if (hasOrient || hasMaps) {
+          accessCard.classList.remove("hidden");
+        } else {
+          accessCard.classList.add("hidden");
+        }
+      }
+
+      function parseGvizJson(text) {
+        const start = text.indexOf("{");
+        const end = text.lastIndexOf("}");
+        if (start === -1 || end === -1) throw new Error("Formato inesperado");
+        const json = JSON.parse(text.slice(start, end + 1));
+        const rows = (json.table && json.table.rows) || [];
+        const parsed = {};
+        rows.forEach(function (row) {
+          if (!row.c || !row.c[0] || !row.c[0].v) return;
+          const key = String(row.c[0].v).trim().toLowerCase();
+          if (key === "campo") return;
+          const cellVal = row.c[1];
+          const val = cellVal ? (cellVal.f != null ? String(cellVal.f) : (cellVal.v != null ? String(cellVal.v) : "")) : "";
+          parsed[key] = val;
+        });
+        return parsed;
+      }
+
+      async function loadFromSheet() {
+        const syncEl = document.getElementById("syncStatus");
+        const endpoint = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&cb=" + Date.now();
+        try {
+          const res = await fetch(endpoint, { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const text = await res.text();
+          const data = parseGvizJson(text);
+          render(data);
+          syncEl.textContent = "Información actualizada en tiempo real";
+        } catch (err) {
+          render(DEFAULTS);
+          syncEl.textContent = "Información general de la convocatoria";
+        }
+      }
+
+      // Render inicial inmediato + actualización en vivo desde Google Sheets
+      render(DEFAULTS);
+      loadFromSheet();
+    })();
+  </script>
+</body>
+</html>
